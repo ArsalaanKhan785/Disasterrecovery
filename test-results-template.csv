@@ -1,0 +1,5 @@
+test_case_id,scenario_name,run_timestamp_iso,endpoint,records_before_backup,backup_count,records_created_after_backup,pre_failure_primary_count,failure_simulated,create_during_failure_blocked,backup_during_failure_blocked,restore_without_backup_blocked,restore_duration_ms,downtime_since_failure_ms,recovered_count,missing_count,missing_record_ids,expected_outcome,actual_outcome,status,notes
+TC-01,Expected DR Recovery (5 -> Backup -> 3 -> Fail -> Restore),,http://localhost:4566,5,5,3,8,true,true,true,N/A,,,5,3,rec-006;rec-007;rec-008,5 recovered and 3 missing (rec-006..rec-008),,,
+TC-02,Error Handling: Restore Without Backup,,http://localhost:4566,0,0,0,0,false,N/A,N/A,true,N/A,N/A,0,0,,HTTP 400 error message shown; no crash,,,
+TC-03,Error Handling: Create During Failure,,http://localhost:4566,1,0,0,1,true,true,N/A,N/A,N/A,N/A,0,0,,HTTP 503 error message shown; record rejected,,,
+TC-04,Error Handling: Backup During Failure,,http://localhost:4566,1,0,0,1,true,N/A,true,N/A,N/A,N/A,0,0,,HTTP 503 error message shown; backup rejected,,,
